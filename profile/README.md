@@ -1,19 +1,9 @@
 # refactor-op
 
-Small Unity packages for gameplay systems, asynchronous work and UI.
+We build small Unity packages that you can use independently.
 
-## Gameplay
+When two screens request the same prefab, closing one shouldn't cancel the load for the other. [ugui.views](https://github.com/refactor-op/com.refactor.ugui.views) shares the load and gives each caller its own lifetime. Once a view is on screen, [ugui.bounder](https://github.com/refactor-op/com.refactor.ugui.bounder) can fit a RectTransform to its contents after layout. [ugui.mirror-padding](https://github.com/refactor-op/com.refactor.ugui.mirror-padding) fills the edges of a Simple Image with mirrored pixels.
 
-- [gas](https://github.com/refactor-op/com.refactor.gas) compiles attribute formulas to bytecode and recalculates cached values when their inputs change. The evaluator also runs outside Unity.
-- [dynamics](https://github.com/refactor-op/com.refactor.dynamics) implements second-order dynamics for scalar values.
+[busy-period](https://github.com/refactor-op/com.refactor.busy-period) lets queued operations share one setup and teardown cycle. For objects you want to reuse across calls, [pooling](https://github.com/refactor-op/com.refactor.pooling) lets you borrow an instance for the duration of a scope and caps how many idle instances the pool keeps.
 
-## Runtime
-
-- [pooling](https://github.com/refactor-op/com.refactor.pooling) reuses objects and collections with scoped rentals. Capacity limits how many idle objects the pool retains.
-- [busy-period](https://github.com/refactor-op/com.refactor.busy-period) queues UniTask operations so a batch shares one activation and shutdown cycle.
-
-## Unity UI
-
-- [ugui.views](https://github.com/refactor-op/com.refactor.ugui.views) shares prefab loads across concurrent requests while letting each caller cancel independently.
-- [ugui.bounder](https://github.com/refactor-op/com.refactor.ugui.bounder) fits a RectTransform to its contents after layout.
-- [ugui.mirror-padding](https://github.com/refactor-op/com.refactor.ugui.mirror-padding) mirrors the edges of a Simple Image into its padding.
+You can evaluate gameplay formulas without starting Unity. [gas](https://github.com/refactor-op/com.refactor.gas) compiles formulas to bytecode and caches results until their inputs change. For values that follow a moving target over time, [dynamics](https://github.com/refactor-op/com.refactor.dynamics) implements a second-order response for a single scalar.
